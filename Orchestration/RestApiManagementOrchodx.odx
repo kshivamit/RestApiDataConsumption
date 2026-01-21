@@ -1,0 +1,418 @@
+﻿#if __DESIGNER_DATA
+#error Do not define __DESIGNER_DATA.
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<om:MetaModel MajorVersion="1" MinorVersion="3" Core="2b131234-7959-458d-834f-2dc0769ce683" ScheduleModel="66366196-361d-448d-976f-cab5e87496d2" xmlns:om="http://schemas.microsoft.com/BizTalk/2003/DesignerData">
+    <om:Element Type="Module" OID="2fbd09fc-8c23-404d-b5a9-d5b438f8b45c" LowerBound="1.1" HigherBound="100.1">
+        <om:Property Name="ReportToAnalyst" Value="True" />
+        <om:Property Name="Name" Value="Orchestration" />
+        <om:Property Name="Signal" Value="False" />
+        <om:Element Type="ServiceDeclaration" OID="a99b1b55-c52e-4ace-baf1-70b4658b85f5" ParentLink="Module_ServiceDeclaration" LowerBound="18.1" HigherBound="99.1">
+            <om:Property Name="InitializedTransactionType" Value="False" />
+            <om:Property Name="IsInvokable" Value="False" />
+            <om:Property Name="TypeModifier" Value="Internal" />
+            <om:Property Name="ReportToAnalyst" Value="True" />
+            <om:Property Name="Name" Value="RestApiManagementOrchodx" />
+            <om:Property Name="Signal" Value="False" />
+            <om:Element Type="VariableDeclaration" OID="b3b3def3-4c29-4bac-8121-8593d423ac94" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="30.1" HigherBound="31.1">
+                <om:Property Name="UseDefaultConstructor" Value="False" />
+                <om:Property Name="Type" Value="System.Int32" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="ResResult" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="VariableDeclaration" OID="f745179c-eebf-4a0f-9a53-42a80f028999" ParentLink="ServiceDeclaration_VariableDeclaration" LowerBound="31.1" HigherBound="32.1">
+                <om:Property Name="UseDefaultConstructor" Value="False" />
+                <om:Property Name="Type" Value="System.String" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="msgRes" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="793183a0-e905-48c5-92ad-7097c41e5607" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="25.1" HigherBound="26.1">
+                <om:Property Name="Type" Value="Schema.StudentDetails" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="RcvMsg" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="80da1ab7-b539-4ddc-82c8-ecb507dd9e71" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="26.1" HigherBound="27.1">
+                <om:Property Name="Type" Value="Schema.InsertStudentByRestTypedProcedure_dbo.usp_InsertStudentDetailByRest" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="DBMessage" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="dc8cfbb1-1db2-4888-9dcf-13e07bc562b8" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="27.1" HigherBound="28.1">
+                <om:Property Name="Type" Value="Schema.InsertStudentByRestTypedProcedure_dbo.usp_InsertStudentDetailByRestResponse" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="DBResMessage" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="5a34b945-af40-4d67-a169-9006843ccc62" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="28.1" HigherBound="29.1">
+                <om:Property Name="Type" Value="System.Xml.XmlDocument" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="ResMessage" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="MessageDeclaration" OID="0abc038c-0211-4ed0-b6fa-a839bcf909f8" ParentLink="ServiceDeclaration_MessageDeclaration" LowerBound="29.1" HigherBound="30.1">
+                <om:Property Name="Type" Value="System.Xml.XmlDocument" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="NoResMsg" />
+                <om:Property Name="Signal" Value="True" />
+            </om:Element>
+            <om:Element Type="ServiceBody" OID="428201c6-0b25-46b1-bfa8-1a285e69012e" ParentLink="ServiceDeclaration_ServiceBody">
+                <om:Property Name="Signal" Value="False" />
+                <om:Element Type="Receive" OID="dab432e1-94d7-425e-91d6-e62f504d5bf1" ParentLink="ServiceBody_Statement" LowerBound="34.1" HigherBound="37.1">
+                    <om:Property Name="Activate" Value="True" />
+                    <om:Property Name="PortName" Value="PublishBizTalkAsRest" />
+                    <om:Property Name="MessageName" Value="RcvMsg" />
+                    <om:Property Name="OperationName" Value="Operation_Rest" />
+                    <om:Property Name="OperationMessageName" Value="Request" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Receive_RestReq" />
+                    <om:Property Name="Signal" Value="True" />
+                </om:Element>
+                <om:Element Type="Scope" OID="59103d9a-aa00-40e2-88d0-d52e63bb0841" ParentLink="ServiceBody_Statement" LowerBound="37.1" HigherBound="97.1">
+                    <om:Property Name="InitializedTransactionType" Value="True" />
+                    <om:Property Name="IsSynchronized" Value="False" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Scope_Rest" />
+                    <om:Property Name="Signal" Value="True" />
+                    <om:Element Type="VariableAssignment" OID="c39454dd-a0a8-4748-9c80-0ddf620a5dd9" ParentLink="ComplexStatement_Statement" LowerBound="42.1" HigherBound="44.1">
+                        <om:Property Name="Expression" Value="System.Diagnostics.EventLog.WriteEntry(&quot;APIRequest&quot;,&quot;The json request received&quot;);" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Expression_1" />
+                        <om:Property Name="Signal" Value="True" />
+                    </om:Element>
+                    <om:Element Type="Construct" OID="cb04a427-6a62-4e24-aa3d-01ae545579be" ParentLink="ComplexStatement_Statement" LowerBound="44.1" HigherBound="50.1">
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="ConstructMessage" />
+                        <om:Property Name="Signal" Value="True" />
+                        <om:Element Type="Transform" OID="af7aad86-c2a9-427e-873d-7c6bf07f5904" ParentLink="ComplexStatement_Statement" LowerBound="47.1" HigherBound="49.1">
+                            <om:Property Name="ClassName" Value="Maps.StudentPublishBizTalkAsRestMap" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Name" Value="Transform_1" />
+                            <om:Property Name="Signal" Value="False" />
+                            <om:Element Type="MessagePartRef" OID="87fea1ee-f591-43aa-8383-5748a07172a4" ParentLink="Transform_InputMessagePartRef" LowerBound="48.86" HigherBound="48.92">
+                                <om:Property Name="MessageRef" Value="RcvMsg" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="MessagePartReference_1" />
+                                <om:Property Name="Signal" Value="False" />
+                            </om:Element>
+                            <om:Element Type="MessagePartRef" OID="9d48e9da-3b1d-4fe6-a5af-6000f8eb42c6" ParentLink="Transform_OutputMessagePartRef" LowerBound="48.36" HigherBound="48.45">
+                                <om:Property Name="MessageRef" Value="DBMessage" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="MessagePartReference_2" />
+                                <om:Property Name="Signal" Value="False" />
+                            </om:Element>
+                        </om:Element>
+                        <om:Element Type="MessageRef" OID="a1279744-24fc-4a48-8e9c-bbdab75455f8" ParentLink="Construct_MessageRef" LowerBound="45.31" HigherBound="45.40">
+                            <om:Property Name="Ref" Value="DBMessage" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Signal" Value="False" />
+                        </om:Element>
+                    </om:Element>
+                    <om:Element Type="Send" OID="5ca3674a-ebe5-416a-ace2-3c4453ad8f92" ParentLink="ComplexStatement_Statement" LowerBound="50.1" HigherBound="52.1">
+                        <om:Property Name="PortName" Value="StudentDetailsDBSendlPort" />
+                        <om:Property Name="MessageName" Value="DBMessage" />
+                        <om:Property Name="OperationName" Value="Operation_SQL" />
+                        <om:Property Name="OperationMessageName" Value="Request" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Send_DBReq" />
+                        <om:Property Name="Signal" Value="True" />
+                    </om:Element>
+                    <om:Element Type="Receive" OID="119c6137-8ce4-404e-b93a-12927fd567bf" ParentLink="ComplexStatement_Statement" LowerBound="52.1" HigherBound="54.1">
+                        <om:Property Name="Activate" Value="False" />
+                        <om:Property Name="PortName" Value="StudentDetailsDBSendlPort" />
+                        <om:Property Name="MessageName" Value="DBResMessage" />
+                        <om:Property Name="OperationName" Value="Operation_SQL" />
+                        <om:Property Name="OperationMessageName" Value="Response" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Receive_DBRes" />
+                        <om:Property Name="Signal" Value="True" />
+                    </om:Element>
+                    <om:Element Type="VariableAssignment" OID="8f91a0f6-66ee-4c78-addb-c158aa60e67b" ParentLink="ComplexStatement_Statement" LowerBound="54.1" HigherBound="57.1">
+                        <om:Property Name="Expression" Value="System.Diagnostics.EventLog.WriteEntry(&quot;Transform&quot;,&quot;Request message send to database and received response&quot;);&#xD;&#xA;ResResult = System.Convert.ToInt32(DBResMessage.ReturnValue);" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Expression_2" />
+                        <om:Property Name="Signal" Value="True" />
+                    </om:Element>
+                    <om:Element Type="Decision" OID="76ae987c-daae-41c8-a340-1354f393c4cb" ParentLink="ComplexStatement_Statement" LowerBound="57.1" HigherBound="86.1">
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="Decide_1" />
+                        <om:Property Name="Signal" Value="False" />
+                        <om:Element Type="DecisionBranch" OID="aaa7c0a7-9aaf-4ea5-a558-9b1086c9d1ab" ParentLink="ReallyComplexStatement_Branch" LowerBound="58.21" HigherBound="71.1">
+                            <om:Property Name="Expression" Value="ResResult &gt; 0" />
+                            <om:Property Name="IsGhostBranch" Value="True" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Name" Value="CheckResponse" />
+                            <om:Property Name="Signal" Value="True" />
+                            <om:Element Type="Construct" OID="d32a6ae9-4cc6-4adb-90f7-e9f2f944ae9e" ParentLink="ComplexStatement_Statement" LowerBound="60.1" HigherBound="68.1">
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="ConstructMessage" />
+                                <om:Property Name="Signal" Value="True" />
+                                <om:Element Type="MessageAssignment" OID="046a2805-a6ee-43d9-940a-4471e3fa2799" ParentLink="ComplexStatement_Statement" LowerBound="63.1" HigherBound="67.1">
+                                    <om:Property Name="Expression" Value="msgRes = &quot;Data has been loaded successfully&quot;;&#xD;&#xA;ResMessage = new System.Xml.XmlDocument();&#xD;&#xA;ResMessage.Load(&quot;&lt;Response&gt;&lt;Message&gt;&quot; + msgRes + &quot;&lt;/Message&gt;&lt;/Response&gt;&quot;);" />
+                                    <om:Property Name="ReportToAnalyst" Value="False" />
+                                    <om:Property Name="Name" Value="MessageAssignment" />
+                                    <om:Property Name="Signal" Value="False" />
+                                </om:Element>
+                                <om:Element Type="MessageRef" OID="16dd1e4b-ce2e-406e-90cf-c18834bb36c8" ParentLink="Construct_MessageRef" LowerBound="61.35" HigherBound="61.45">
+                                    <om:Property Name="Ref" Value="ResMessage" />
+                                    <om:Property Name="ReportToAnalyst" Value="True" />
+                                    <om:Property Name="Signal" Value="False" />
+                                </om:Element>
+                            </om:Element>
+                            <om:Element Type="Send" OID="22983e05-8be0-4c1e-9d61-1c239f002b0b" ParentLink="ComplexStatement_Statement" LowerBound="68.1" HigherBound="70.1">
+                                <om:Property Name="PortName" Value="PublishBizTalkAsRest" />
+                                <om:Property Name="MessageName" Value="ResMessage" />
+                                <om:Property Name="OperationName" Value="Operation_Rest" />
+                                <om:Property Name="OperationMessageName" Value="Response" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="Send_RestResponse" />
+                                <om:Property Name="Signal" Value="True" />
+                            </om:Element>
+                        </om:Element>
+                        <om:Element Type="DecisionBranch" OID="260800c3-a182-415b-84f3-73ac0c1f01f0" ParentLink="ReallyComplexStatement_Branch">
+                            <om:Property Name="IsGhostBranch" Value="True" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Name" Value="Else" />
+                            <om:Property Name="Signal" Value="False" />
+                            <om:Element Type="VariableAssignment" OID="3521c1dc-edfa-4367-91fa-bdfeca1bef4d" ParentLink="ComplexStatement_Statement" LowerBound="73.1" HigherBound="76.1">
+                                <om:Property Name="Expression" Value="System.Diagnostics.EventLog.WriteEntry(&quot;Return Value is 0&quot;,&quot;No response received from the database&quot;);&#xD;&#xA;&#xD;&#xA;" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="Expression_3" />
+                                <om:Property Name="Signal" Value="False" />
+                            </om:Element>
+                            <om:Element Type="Construct" OID="4ce9ee00-6f9d-4c51-88f4-95d4a12e6ded" ParentLink="ComplexStatement_Statement" LowerBound="76.1" HigherBound="83.1">
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="ConstructMessage_Else" />
+                                <om:Property Name="Signal" Value="True" />
+                                <om:Element Type="MessageAssignment" OID="d22354d0-4ce3-4ffd-afb9-1df19aa0b924" ParentLink="ComplexStatement_Statement" LowerBound="79.1" HigherBound="82.1">
+                                    <om:Property Name="Expression" Value="NoResMsg = new System.Xml.XmlDocument();&#xD;&#xA;NoResMsg.Load(&quot;&lt;Response&gt;&lt;Message&gt;No Response received from Database&lt;/Message&gt;&lt;/Response&gt;&quot;);" />
+                                    <om:Property Name="ReportToAnalyst" Value="False" />
+                                    <om:Property Name="Name" Value="MessageAssignment_1" />
+                                    <om:Property Name="Signal" Value="False" />
+                                </om:Element>
+                                <om:Element Type="MessageRef" OID="eda42d18-ccd2-48ab-bab0-46ff3daf7622" ParentLink="Construct_MessageRef" LowerBound="77.35" HigherBound="77.43">
+                                    <om:Property Name="Ref" Value="NoResMsg" />
+                                    <om:Property Name="ReportToAnalyst" Value="True" />
+                                    <om:Property Name="Signal" Value="False" />
+                                </om:Element>
+                            </om:Element>
+                            <om:Element Type="Send" OID="0537439a-d7a7-4b22-91f6-958248be438a" ParentLink="ComplexStatement_Statement" LowerBound="83.1" HigherBound="85.1">
+                                <om:Property Name="PortName" Value="PublishBizTalkAsRest" />
+                                <om:Property Name="MessageName" Value="NoResMsg" />
+                                <om:Property Name="OperationName" Value="Operation_Rest" />
+                                <om:Property Name="OperationMessageName" Value="Response" />
+                                <om:Property Name="ReportToAnalyst" Value="True" />
+                                <om:Property Name="Name" Value="Send_ResElse" />
+                                <om:Property Name="Signal" Value="True" />
+                            </om:Element>
+                        </om:Element>
+                    </om:Element>
+                    <om:Element Type="Catch" OID="30e87db3-dd04-4014-a0e9-8af8f65437ec" ParentLink="Scope_Catch" LowerBound="89.1" HigherBound="95.1">
+                        <om:Property Name="ExceptionType" Value="General Exception" />
+                        <om:Property Name="IsFaultMessage" Value="False" />
+                        <om:Property Name="ReportToAnalyst" Value="True" />
+                        <om:Property Name="Name" Value="CatchException" />
+                        <om:Property Name="Signal" Value="True" />
+                        <om:Element Type="VariableAssignment" OID="5ff5a9ec-242e-4f19-8ce2-ef58ac2f3f37" ParentLink="Catch_Statement" LowerBound="92.1" HigherBound="94.1">
+                            <om:Property Name="Expression" Value="System.Diagnostics.EventLog.WriteEntry(&quot;Error Received&quot;,&quot;Received an error in exception shape&quot;);" />
+                            <om:Property Name="ReportToAnalyst" Value="True" />
+                            <om:Property Name="Name" Value="Expression_Exception" />
+                            <om:Property Name="Signal" Value="False" />
+                        </om:Element>
+                    </om:Element>
+                </om:Element>
+            </om:Element>
+            <om:Element Type="PortDeclaration" OID="55306367-01bc-479c-8610-dbda50949718" ParentLink="ServiceDeclaration_PortDeclaration" LowerBound="21.1" HigherBound="23.1">
+                <om:Property Name="PortModifier" Value="Uses" />
+                <om:Property Name="Orientation" Value="Right" />
+                <om:Property Name="PortIndex" Value="21" />
+                <om:Property Name="IsWebPort" Value="False" />
+                <om:Property Name="OrderedDelivery" Value="False" />
+                <om:Property Name="DeliveryNotification" Value="None" />
+                <om:Property Name="Type" Value="Orchestration.StudentDetailsDBSendPortType" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="StudentDetailsDBSendlPort" />
+                <om:Property Name="Signal" Value="False" />
+                <om:Element Type="LogicalBindingAttribute" OID="18f908fd-ddd6-422e-b2f0-3bccd798ebaa" ParentLink="PortDeclaration_CLRAttribute" LowerBound="21.1" HigherBound="22.1">
+                    <om:Property Name="Signal" Value="False" />
+                </om:Element>
+            </om:Element>
+            <om:Element Type="PortDeclaration" OID="48e6f729-727f-4d7b-b8e0-5ae1b5d44109" ParentLink="ServiceDeclaration_PortDeclaration" LowerBound="23.1" HigherBound="25.1">
+                <om:Property Name="PortModifier" Value="Implements" />
+                <om:Property Name="Orientation" Value="Left" />
+                <om:Property Name="PortIndex" Value="30" />
+                <om:Property Name="IsWebPort" Value="False" />
+                <om:Property Name="OrderedDelivery" Value="False" />
+                <om:Property Name="DeliveryNotification" Value="None" />
+                <om:Property Name="Type" Value="Orchestration.PortType_PublishBizTalkAsRest" />
+                <om:Property Name="ParamDirection" Value="In" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="PublishBizTalkAsRest" />
+                <om:Property Name="Signal" Value="False" />
+                <om:Element Type="LogicalBindingAttribute" OID="10c69812-7bbb-4849-a627-91ca7bcbc583" ParentLink="PortDeclaration_CLRAttribute" LowerBound="23.1" HigherBound="24.1">
+                    <om:Property Name="Signal" Value="False" />
+                </om:Element>
+            </om:Element>
+        </om:Element>
+        <om:Element Type="PortType" OID="a5437afc-2c0c-4152-be65-316d18db5d5e" ParentLink="Module_PortType" LowerBound="4.1" HigherBound="11.1">
+            <om:Property Name="Synchronous" Value="True" />
+            <om:Property Name="TypeModifier" Value="Public" />
+            <om:Property Name="ReportToAnalyst" Value="True" />
+            <om:Property Name="Name" Value="PortType_PublishBizTalkAsRest" />
+            <om:Property Name="Signal" Value="False" />
+            <om:Element Type="OperationDeclaration" OID="bed2ac8e-8d68-41de-924f-c43ec4639afb" ParentLink="PortType_OperationDeclaration" LowerBound="6.1" HigherBound="10.1">
+                <om:Property Name="OperationType" Value="RequestResponse" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="Operation_Rest" />
+                <om:Property Name="Signal" Value="True" />
+                <om:Element Type="MessageRef" OID="0f67b184-586a-4271-b361-81aa5e3c3dc4" ParentLink="OperationDeclaration_RequestMessageRef" LowerBound="8.13" HigherBound="8.34">
+                    <om:Property Name="Ref" Value="Schema.StudentDetails" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Request" />
+                    <om:Property Name="Signal" Value="False" />
+                </om:Element>
+                <om:Element Type="MessageRef" OID="6fea804f-466a-4b82-aea5-8d6abaf21d60" ParentLink="OperationDeclaration_ResponseMessageRef" LowerBound="8.36" HigherBound="8.58">
+                    <om:Property Name="Ref" Value="System.Xml.XmlDocument" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Response" />
+                    <om:Property Name="Signal" Value="True" />
+                </om:Element>
+            </om:Element>
+        </om:Element>
+        <om:Element Type="PortType" OID="a2fff7ad-67f6-473e-a03a-608b06a68f46" ParentLink="Module_PortType" LowerBound="11.1" HigherBound="18.1">
+            <om:Property Name="Synchronous" Value="True" />
+            <om:Property Name="TypeModifier" Value="Internal" />
+            <om:Property Name="ReportToAnalyst" Value="True" />
+            <om:Property Name="Name" Value="StudentDetailsDBSendPortType" />
+            <om:Property Name="Signal" Value="False" />
+            <om:Element Type="OperationDeclaration" OID="e91c1f90-a7d5-4e80-afd3-1bc4a0536a48" ParentLink="PortType_OperationDeclaration" LowerBound="13.1" HigherBound="17.1">
+                <om:Property Name="OperationType" Value="RequestResponse" />
+                <om:Property Name="ReportToAnalyst" Value="True" />
+                <om:Property Name="Name" Value="Operation_SQL" />
+                <om:Property Name="Signal" Value="True" />
+                <om:Element Type="MessageRef" OID="296d665b-b631-465a-8f46-464477b7a68a" ParentLink="OperationDeclaration_RequestMessageRef" LowerBound="15.13" HigherBound="15.87">
+                    <om:Property Name="Ref" Value="Schema.InsertStudentByRestTypedProcedure_dbo.usp_InsertStudentDetailByRest" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Request" />
+                    <om:Property Name="Signal" Value="True" />
+                </om:Element>
+                <om:Element Type="MessageRef" OID="546caab8-836c-43f2-8bd6-e6f9d4c7d20a" ParentLink="OperationDeclaration_ResponseMessageRef" LowerBound="15.89" HigherBound="15.171">
+                    <om:Property Name="Ref" Value="Schema.InsertStudentByRestTypedProcedure_dbo.usp_InsertStudentDetailByRestResponse" />
+                    <om:Property Name="ReportToAnalyst" Value="True" />
+                    <om:Property Name="Name" Value="Response" />
+                    <om:Property Name="Signal" Value="True" />
+                </om:Element>
+            </om:Element>
+        </om:Element>
+    </om:Element>
+</om:MetaModel>
+#endif // __DESIGNER_DATA
+[Microsoft.XLANGs.BaseTypes.BPELExportable(false)]
+module Orchestration
+{
+    public porttype PortType_PublishBizTalkAsRest
+    {
+        requestresponse Operation_Rest
+        {
+            Schema.StudentDetails, System.Xml.XmlDocument
+        };
+    };
+    internal porttype StudentDetailsDBSendPortType
+    {
+        requestresponse Operation_SQL
+        {
+            Schema.InsertStudentByRestTypedProcedure_dbo.usp_InsertStudentDetailByRest, Schema.InsertStudentByRestTypedProcedure_dbo.usp_InsertStudentDetailByRestResponse
+        };
+    };
+    [Microsoft.XLANGs.BaseTypes.BPELExportable(false)]
+    internal service RestApiManagementOrchodx
+    {
+        [Microsoft.XLANGs.BaseTypes.LogicalBinding()]
+        port uses StudentDetailsDBSendPortType StudentDetailsDBSendlPort;
+        [Microsoft.XLANGs.BaseTypes.LogicalBinding()]
+        port implements PortType_PublishBizTalkAsRest PublishBizTalkAsRest;
+        message Schema.StudentDetails RcvMsg;
+        message Schema.InsertStudentByRestTypedProcedure_dbo.usp_InsertStudentDetailByRest DBMessage;
+        message Schema.InsertStudentByRestTypedProcedure_dbo.usp_InsertStudentDetailByRestResponse DBResMessage;
+        message System.Xml.XmlDocument ResMessage;
+        message System.Xml.XmlDocument NoResMsg;
+        System.Int32 ResResult;
+        System.String msgRes;
+        body ()
+        {
+            [Microsoft.XLANGs.BaseTypes.DesignerPosition("dab432e1-94d7-425e-91d6-e62f504d5bf1")]
+            activate receive (PublishBizTalkAsRest.Operation_Rest, RcvMsg);
+            msgRes = "";
+            [Microsoft.XLANGs.BaseTypes.DesignerPosition("59103d9a-aa00-40e2-88d0-d52e63bb0841")]
+            scope
+            {
+                body
+                {
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("c39454dd-a0a8-4748-9c80-0ddf620a5dd9")]
+                    System.Diagnostics.EventLog.WriteEntry("APIRequest","The json request received");
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("cb04a427-6a62-4e24-aa3d-01ae545579be")]
+                    construct DBMessage
+                    {
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("af7aad86-c2a9-427e-873d-7c6bf07f5904")]
+                        transform (DBMessage) = Maps.StudentPublishBizTalkAsRestMap (RcvMsg);
+                    }
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("5ca3674a-ebe5-416a-ace2-3c4453ad8f92")]
+                    send (StudentDetailsDBSendlPort.Operation_SQL, DBMessage);
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("119c6137-8ce4-404e-b93a-12927fd567bf")]
+                    receive (StudentDetailsDBSendlPort.Operation_SQL, DBResMessage);
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("8f91a0f6-66ee-4c78-addb-c158aa60e67b")]
+                    System.Diagnostics.EventLog.WriteEntry("Transform","Request message send to database and received response");
+                    ResResult = System.Convert.ToInt32(DBResMessage.ReturnValue);
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("76ae987c-daae-41c8-a340-1354f393c4cb")]
+                    if (ResResult > 0)
+                    {
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("d32a6ae9-4cc6-4adb-90f7-e9f2f944ae9e")]
+                        construct ResMessage
+                        {
+                            [Microsoft.XLANGs.BaseTypes.DesignerPosition("046a2805-a6ee-43d9-940a-4471e3fa2799")]
+                            msgRes = "Data has been loaded successfully";
+                            ResMessage = new System.Xml.XmlDocument();
+                            ResMessage.Load("<Response><Message>" + msgRes + "</Message></Response>");
+                        }
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("22983e05-8be0-4c1e-9d61-1c239f002b0b")]
+                        send (PublishBizTalkAsRest.Operation_Rest, ResMessage);
+                    }
+                    else 
+                    {
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("3521c1dc-edfa-4367-91fa-bdfeca1bef4d")]
+                        System.Diagnostics.EventLog.WriteEntry("Return Value is 0","No response received from the database");
+                        
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("4ce9ee00-6f9d-4c51-88f4-95d4a12e6ded")]
+                        construct NoResMsg
+                        {
+                            [Microsoft.XLANGs.BaseTypes.DesignerPosition("d22354d0-4ce3-4ffd-afb9-1df19aa0b924")]
+                            NoResMsg = new System.Xml.XmlDocument();
+                            NoResMsg.Load("<Response><Message>No Response received from Database</Message></Response>");
+                        }
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("0537439a-d7a7-4b22-91f6-958248be438a")]
+                        send (PublishBizTalkAsRest.Operation_Rest, NoResMsg);
+                    }
+                }
+                exceptions
+                {
+                    [Microsoft.XLANGs.BaseTypes.DesignerPosition("30e87db3-dd04-4014-a0e9-8af8f65437ec")]
+                    catch
+                    {
+                        [Microsoft.XLANGs.BaseTypes.DesignerPosition("5ff5a9ec-242e-4f19-8ce2-ef58ac2f3f37")]
+                        System.Diagnostics.EventLog.WriteEntry("Error Received","Received an error in exception shape");
+                    }
+                }
+            }
+        }
+    }
+}
+
